@@ -1,0 +1,9 @@
+name = "drive-pdf-library-proxy"
+main = "src/index.js"
+compatibility_date = "2026-11-30"
+workers_dev = true
+
+[vars]
+# Set this to your Netlify site origin after deployment, for example:
+# ALLOWED_ORIGIN = "https://your-site.netlify.app"
+# ROOT_FOLDER_ID is set as a secret or variable in the Cloudflare dashboard.

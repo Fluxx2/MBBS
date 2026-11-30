@@ -1,0 +1,40 @@
+PDF.js reader integration (keep your current folder-navigation code)
+
+1) Copy public/pdf-reader.js and public/pdf-reader.css into your existing public/ folder.
+
+2) In public/index.html, inside <head>, add:
+   <link rel="stylesheet" href="/pdf-reader.css">
+
+   Just before </body>, add:
+   <script type="module" src="/pdf-reader.js"></script>
+
+3) In public/pdf-reader.js, replace:
+   https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev
+   with the actual Cloudflare Worker URL after deployment.
+
+4) In your existing public/app.js, find the code that creates each PDF button/link.
+   Keep its existing classes, text, and layout. Add these two attributes to the
+   button/link element:
+       data-pdf-id="THE_DRIVE_FILE_ID"
+       data-pdf-name="THE_PDF_FILE_NAME"
+
+   Example if you create HTML strings:
+       <button class="your-existing-pdf-button"
+               data-pdf-id="${file.id}"
+               data-pdf-name="${escapeHtml(file.name)}">
+         ${escapeHtml(file.name)}
+       </button>
+
+   Example if you create elements with JavaScript:
+       button.dataset.pdfId = file.id;
+       button.dataset.pdfName = file.name;
+
+   IMPORTANT: use the Drive file ID already returned by your current drive-list
+   function. Do not use webViewLink, preview URL, or file name as the ID.
+
+5) Do not replace netlify/functions/drive-list.mjs, netlify.toml, your folder
+   navigation, sorting, search, or existing CSS. The reader is an add-on.
+
+The PDF reader opens only one page at a time. It asks PDF.js to use 1 MiB byte
+ranges and disables automatic full-file prefetching. A 500–1000 MB PDF is not
+intentionally downloaded in full just to show its first page.
